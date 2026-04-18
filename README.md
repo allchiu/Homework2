@@ -1,22 +1,12 @@
-## Getting Started
+# Homework2: Design Patterns
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Demonstrates three design patterns:
+- **Adapter**: EnumerationAdapter, IteratorAdapter (adapt legacy Enumeration to Iterator interface)
+- **Decorator**: IteratorDecoratorLogging (adds logging without modifying iterators)
+- **Factory**: FactoryProvider (creates appropriate iterators based on source type)
 
-## Folder Structure
+## Compile & Run
+```bash
+cd src && javac -d . $(find . -name "*.java") && java Main
 
-The workspace contains two folders by default, where:
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
-
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
-
-## Compiling the files and Running the main class
-
-javac -d . $(find . -name "*.java") && java Main
