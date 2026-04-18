@@ -1,0 +1,93 @@
+@startuml
+interface MyIterator<T> {
+    + hasNext() : boolean
+    + next(): T
+    + remove(): void
+}
+class EnumerationAdapter<T> {
+    - enumeration: Enumeration<T>
+    + EnumerationAdapter(e: Enumeration<T>) 
+    + hasNext() : boolean
+    + next() : T
+    + remove() : void
+}
+class IteratorAdapter<T> {
+    - iterator: Iterator<T>
+    + IteratorAdapter(i: Iterator<T>)
+    + hasNext() : boolean 
+    + next() : T
+    + remove() : void
+}
+interface IteratorDecorator<T> {
+    + hasNext() : boolean 
+    + next() : T
+    + remove() : void
+}
+class IteratorDecoratorLogging<T>  {
+    - wrapped : MyIterator<T>
+    + IteratorDecoratorLogging(m : MyIterator<T>) 
+    + hasNext() : boolean 
+    + next() : T
+    + remove() : void
+}
+interface IteratorFactory<T> {
+    + create() : MyIterator<T>
+}
+class EnumerationConcreteFactory<T> {
+    - enumeration : Enumeration<T>
+    + EnumerationConcreteFactory(e: Enumeration<T>) 
+    + create() : MyIterator<T>
+}
+class IteratorConcreteFactory<T> {
+    - iterator : Iterator<T>
+    + IteratorConcreteFactory(e: Iterator<T>)
+    + create() : MyIterator<T>
+}
+class Client<T> {
+    - iterator : MyIterator<T>
+    + Client(factory: IteratorFactory<T>)
+    + process() : void
+}
+enum DataSourceType {
+    ENUMERATION
+    ITERATOR
+}
+class FactoryProvider {
+    {static} + createFactory(type: DataSourceType, source: Object) : IteratorFactory
+}
+class Main {
+    {static} - processIteratorSource(factory: IteratorFactory): void
+    {static} + main(args: String[]): void
+}
+interface Iterator<T> {
+    + hasNext(): boolean
+    + next(): T
+    + remove(): void
+}
+interface Enumeration<T> {
+    + hasMoreElements(): boolean
+    + nextElement(): T
+}
+
+IteratorDecorator *-- MyIterator
+IteratorConcreteFactory --> IteratorAdapter : creates
+EnumerationConcreteFactory --> EnumerationAdapter : creates
+Client --> MyIterator : uses
+Client --> IteratorFactory : uses
+MyIterator <|.. IteratorDecorator : decorates
+Iterator --> IteratorAdapter : adapted by
+Enumeration --> EnumerationAdapter : adapted by
+IteratorDecoratorLogging --|> IteratorDecorator : extends
+EnumerationAdapter ..|> MyIterator : implements
+IteratorAdapter ..|> MyIterator : implements
+IteratorConcreteFactory ..|> IteratorFactory : implements
+EnumerationConcreteFactory ..|> IteratorFactory : implements
+
+Main --> FactoryProvider : uses
+Main --> Client : uses
+Main --> DataSourceType : uses
+FactoryProvider --> DataSourceType : reads
+FactoryProvider --> IteratorFactory : creates
+FactoryProvider --> EnumerationConcreteFactory : instantiates
+FactoryProvider --> IteratorConcreteFactory : instantiates
+@enduml

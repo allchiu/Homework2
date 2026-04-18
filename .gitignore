@@ -1,0 +1,9 @@
+*.class
+*.jar
+target/
+.DS_Store
+bin/
+.vscode/
+*.classpath
+*.project
+.settings/
